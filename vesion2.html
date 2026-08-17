@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>K. Nagasiva | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* =========================
+       BASIC
+    ========================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0b0d10;
+      color: #f4f6f8;
+      font-family: "Inter", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      width: 450px;
+      height: 450px;
+      top: -200px;
+      right: -180px;
+      background: #69b7ff;
+      opacity: .035;
+      filter: blur(110px);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1080px, 90%);
+      margin: auto;
+    }
+
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      border-bottom: 1px solid #20242a;
+
+      position: relative;
+    }
+
+    nav::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+
+      width: 65px;
+      height: 1px;
+
+      background: #69b7ff;
+    }
+
+    .logo {
+      font: 700 21px "Space Grotesk";
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #69b7ff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+
+      color: #9299a3;
+      font-size: 12px;
+    }
+
+    .nav-links a {
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: #69b7ff;
+    }
+
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      min-height: 650px;
+
+      display: flex;
+      align-items: center;
+
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+
+      padding: 7px 12px;
+      margin-bottom: 22px;
+
+      border: 1px solid #252b32;
+      border-radius: 30px;
+
+      background: rgba(255,255,255,.025);
+
+      color: #9da5af;
+      font-size: 10px;
+    }
+
+    .status span {
+      width: 6px;
+      height: 6px;
+
+      background: #69b7ff;
+      border-radius: 50%;
+
+      box-shadow: 0 0 12px #69b7ff;
+    }
+
+    .hello {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+
+      color: #69b7ff;
+      font-size: 13px;
+
+      margin-bottom: 12px;
+    }
+
+    .hello::before {
+      content: "";
+      width: 25px;
+      height: 1px;
+      background: #69b7ff;
+    }
+
+    h1 {
+      font: 700 clamp(48px, 8vw, 78px)/1 "Space Grotesk";
+
+      letter-spacing: -4px;
+
+      background: linear-gradient(
+        120deg,
+        #ffffff 30%,
+        #b9c5d2 70%,
+        #69b7ff
+      );
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero h2 {
+      display: inline-block;
+
+      position: relative;
+
+      color: #b5bbc4;
+
+      font: 500 20px "Space Grotesk";
+
+      margin-top: 22px;
+    }
+
+    .hero h2::after {
+      content: "";
+
+      position: absolute;
+
+      width: 50px;
+      height: 1px;
+
+      left: 0;
+      bottom: -9px;
+
+      background: #69b7ff;
+      opacity: .6;
+    }
+
+    .hero p {
+      max-width: 680px;
+
+      margin: 25px 0;
+
+      color: #9299a3;
+
+      font-size: 14px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 10px 17px;
+
+      border: 1px solid #2a3037;
+      border-radius: 7px;
+
+      font-size: 12px;
+
+      transition: .25s;
+
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: "";
+
+      position: absolute;
+
+      top: 0;
+      left: -100%;
+
+      width: 100%;
+      height: 100%;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.15),
+        transparent
+      );
+
+      transition: .5s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .primary {
+      background: #f4f6f8;
+      color: #0b0d10;
+    }
+
+    .secondary {
+      color: #aeb5be;
+    }
+
+    .secondary:hover {
+      color: #69b7ff;
+      border-color: #69b7ff;
+      transform: translateY(-2px);
+    }
+
+
+    /* HERO DECORATION */
+
+    .hero-decoration {
+      position: absolute;
+
+      right: 40px;
+      top: 50%;
+
+      width: 220px;
+      height: 220px;
+
+      transform: translateY(-50%);
+
+      opacity: .7;
+    }
+
+    .circle {
+      position: absolute;
+
+      border: 1px solid rgba(105,183,255,.12);
+
+      border-radius: 50%;
+    }
+
+    .circle.one {
+      width: 210px;
+      height: 210px;
+    }
+
+    .circle.two {
+      width: 145px;
+      height: 145px;
+
+      top: 33px;
+      left: 33px;
+    }
+
+    .circle.three {
+      width: 80px;
+      height: 80px;
+
+      top: 65px;
+      left: 65px;
+
+      background: rgba(105,183,255,.025);
+    }
+
+    .dot {
+      position: absolute;
+
+      width: 7px;
+      height: 7px;
+
+      background: #69b7ff;
+
+      border-radius: 50%;
+
+      top: 102px;
+      left: 102px;
+
+      box-shadow: 0 0 20px #69b7ff;
+    }
+
+
+    /* =========================
+       SECTIONS
+    ========================= */
+
+    section {
+      padding: 80px 0;
+
+      border-top: 1px solid #20242a;
+
+      position: relative;
+    }
+
+    section::after {
+      content: "";
+
+      position: absolute;
+
+      left: 0;
+      bottom: -1px;
+
+      width: 35px;
+      height: 1px;
+
+      background: #69b7ff;
+    }
+
+    .section-title {
+      margin-bottom: 35px;
+    }
+
+    .section-title small {
+      color: #69b7ff;
+
+      font-size: 10px;
+
+      letter-spacing: 1.5px;
+    }
+
+    .section-title h2 {
+      font: 600 35px "Space Grotesk";
+
+      margin-top: 5px;
+
+      letter-spacing: -1px;
+    }
+
+    .section-title h2::after {
+      content: "";
+
+      display: block;
+
+      width: 32px;
+      height: 2px;
+
+      margin-top: 9px;
+
+      background: #69b7ff;
+    }
+
+
+    /* =========================
+       ABOUT
+    ========================= */
+
+    .about {
+      max-width: 760px;
+
+      color: #9ba2ac;
+
+      font-size: 14px;
+    }
+
+
+    /* =========================
+       SKILLS
+    ========================= */
+
+    .skills {
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 9px;
+    }
+
+    .skill {
+      padding: 8px 13px;
+
+      border: 1px solid #292f36;
+
+      border-radius: 6px;
+
+      background: rgba(255,255,255,.015);
+
+      color: #aeb5be;
+
+      font-size: 11px;
+
+      transition: .25s;
+    }
+
+    .skill:hover {
+      color: #69b7ff;
+
+      border-color: #69b7ff;
+
+      transform: translateY(-2px);
+    }
+
+
+    /* =========================
+       PROJECTS
+    ========================= */
+
+    .projects {
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 16px;
+    }
+
+    .project {
+      min-height: 350px;
+
+      padding: 25px;
+
+      position: relative;
+
+      overflow: hidden;
+
+      border: 1px solid #252b32;
+
+      border-radius: 14px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255,255,255,.035),
+          rgba(255,255,255,.008)
+        ),
+        rgba(16,18,22,.85);
+
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.025),
+        0 10px 35px rgba(0,0,0,.12);
+
+      transition: .3s;
+    }
+
+    .project::before {
+      content: "";
+
+      position: absolute;
+
+      top: 0;
+      left: 0;
+
+      width: 60px;
+      height: 2px;
+
+      background: #69b7ff;
+    }
+
+    .project::after {
+      content: "";
+
+      position: absolute;
+
+      width: 100px;
+      height: 100px;
+
+      top: -55px;
+      right: -55px;
+
+      border-radius: 50%;
+
+      background: #69b7ff;
+
+      opacity: .025;
+
+      transition: .3s;
+    }
+
+    .project:hover {
+      transform: translateY(-7px);
+
+      border-color: #39414a;
+
+      box-shadow:
+        0 18px 45px rgba(0,0,0,.25);
+    }
+
+    .project:hover::after {
+      transform: scale(2);
+    }
+
+    .project-number {
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      color: #69b7ff;
+
+      font-size: 10px;
+
+      letter-spacing: 1px;
+    }
+
+    .project-number::after {
+      content: "";
+
+      width: 25px;
+      height: 1px;
+
+      background: #303741;
+    }
+
+    .project h3 {
+      font: 600 23px "Space Grotesk";
+
+      margin: 12px 0;
+    }
+
+    .project p {
+      color: #8e959f;
+
+      font-size: 12px;
+
+      min-height: 120px;
+    }
+
+    .tags {
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 6px;
+
+      margin: 18px 0;
+    }
+
+    .tag {
+      padding: 5px 8px;
+
+      border-radius: 5px;
+
+      background: #181b20;
+
+      color: #858d97;
+
+      font-size: 9px;
+    }
+
+    .project-link {
+      color: #69b7ff;
+
+      font-size: 11px;
+
+      transition: .25s;
+    }
+
+    .project-link:hover {
+      letter-spacing: .5px;
+
+      margin-left: 3px;
+    }
+
+
+    /* =========================
+       EDUCATION + CERTIFICATIONS
+    ========================= */
+
+    .background-grid {
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 16px;
+    }
+
+    .info-card {
+      position: relative;
+
+      padding: 28px;
+
+      border: 1px solid #252b32;
+
+      border-radius: 14px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255,255,255,.035),
+          transparent
+        ),
+        #101216;
+
+      transition: .3s;
+
+      overflow: hidden;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+
+      border-color: #39414a;
+    }
+
+    .info-card::before {
+      content: "";
+
+      position: absolute;
+
+      top: 0;
+      left: 0;
+
+      width: 55px;
+      height: 2px;
+
+      background: #69b7ff;
+    }
+
+    .info-label {
+      color: #69b7ff;
+
+      font-size: 10px;
+
+      letter-spacing: 1.5px;
+    }
+
+    .info-item {
+      padding: 18px 0;
+
+      border-bottom: 1px solid #20242a;
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+    }
+
+    .info-item h3 {
+      font: 600 18px "Space Grotesk";
+
+      margin-bottom: 5px;
+    }
+
+    .info-item p {
+      color: #8f969f;
+
+      font-size: 12px;
+    }
+
+
+    /* =========================
+       CONTACT
+    ========================= */
+
+    .contact {
+      text-align: center;
+
+      padding: 110px 0;
+
+      overflow: hidden;
+    }
+
+    .contact::before {
+      content: "LET'S CONNECT";
+
+      position: absolute;
+
+      top: 20px;
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      color: rgba(255,255,255,.025);
+
+      font: 700 65px "Space Grotesk";
+
+      white-space: nowrap;
+
+      pointer-events: none;
+    }
+
+    .contact h2 {
+      font: 600 43px "Space Grotesk";
+
+      letter-spacing: -1.5px;
+    }
+
+    .contact p {
+      color: #9299a3;
+
+      font-size: 13px;
+
+      margin: 10px 0 25px;
+    }
+
+    .socials {
+      display: flex;
+
+      justify-content: center;
+
+      gap: 10px;
+    }
+
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      padding: 25px;
+
+      border-top: 1px solid #20242a;
+
+      text-align: center;
+
+      color: #656c75;
+
+      font-size: 10px;
+
+      letter-spacing: .5px;
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 850px) {
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-decoration {
+        right: -80px;
+        opacity: .4;
+      }
+
+      .projects {
+        grid-template-columns: 1fr;
+      }
+
+      .background-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 600px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+    }
+
+    @media (max-width: 500px) {
+
+      .hero {
+        min-height: 570px;
+      }
+
+      .hero-decoration {
+        right: -110px;
+        top: 60%;
+      }
+
+      .buttons {
+        flex-wrap: wrap;
+      }
+
+      .contact h2 {
+        font-size: 32px;
+      }
+
+      .contact::before {
+        font-size: 35px;
+      }
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+  <div class="container">
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+    <nav>
+
+      <a href="#" class="logo">
+        K.<span>Nagasiva</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#background">Background</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+    </nav>
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <header class="hero">
+
+      <div class="hero-content">
+
+        <div class="status">
+          <span></span>
+          Open to opportunities
+        </div>
+
+        <div class="hello">
+          Hello, I'm
+        </div>
+
+        <h1>
+          K. Nagasiva
+        </h1>
+
+        <h2>
+          Aspiring Software Engineer · Python Full Stack Developer
+        </h2>
+
+        <p>
+          I am an aspiring Software Engineer pursuing an MCA,
+          with a strong foundation in Python, SQL, Full Stack
+          Development and Power BI. I enjoy solving problems,
+          learning new technologies and building reliable
+          software solutions.
+        </p>
+
+        <div class="buttons">
+
+          <a href="#projects" class="btn primary">
+            View Projects
+          </a>
+
+          <a
+            href="mailto:kuninagasiva58@gmail.com"
+            class="btn secondary"
+          >
+            Contact Me
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- Decorative circles -->
+
+      <div class="hero-decoration">
+
+        <div class="circle one"></div>
+
+        <div class="circle two"></div>
+
+        <div class="circle three"></div>
+
+        <div class="dot"></div>
+
+      </div>
+
+    </header>
+
+
+    <!-- =========================
+         ABOUT
+    ========================= -->
+
+    <section id="about">
+
+      <div class="section-title">
+
+        <small>01 / ABOUT</small>
+
+        <h2>About Me</h2>
+
+      </div>
+
+      <p class="about">
+
+        I have knowledge of software development principles,
+        databases and object-oriented programming. I am
+        passionate about learning new technologies and applying
+        my analytical and problem-solving skills to practical
+        development challenges.
+
+      </p>
+
+    </section>
+
+
+    <!-- =========================
+         SKILLS
+    ========================= -->
+
+    <section id="skills">
+
+      <div class="section-title">
+
+        <small>02 / SKILLS</small>
+
+        <h2>Technical Skills</h2>
+
+      </div>
+
+      <div class="skills">
+
+        <span class="skill">Python</span>
+        <span class="skill">SQL</span>
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">FastAPI</span>
+        <span class="skill">MySQL</span>
+        <span class="skill">PostgreSQL</span>
+        <span class="skill">Docker</span>
+        <span class="skill">Power BI</span>
+        <span class="skill">Git / GitHub</span>
+        <span class="skill">REST APIs</span>
+        <span class="skill">OOP</span>
+        <span class="skill">DBMS</span>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         PROJECTS
+    ========================= -->
+
+    <section id="projects">
+
+      <div class="section-title">
+
+        <small>03 / PROJECTS</small>
+
+        <h2>Selected Projects</h2>
+
+      </div>
+
+
+      <div class="projects">
+
+
+        <!-- StreamReel -->
+
+        <div class="project">
+
+          <div class="project-number">
+            01
+          </div>
+
+          <h3>
+            StreamReel
+          </h3>
+
+          <p>
+            A full-stack multi-language video streaming
+            application supporting English, Hindi and Telugu
+            content with authentication and profile management.
+          </p>
+
+          <div class="tags">
+
+            <span class="tag">FastAPI</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Docker</span>
+            <span class="tag">JavaScript</span>
+
+          </div>
+
+          <a
+            href="https://stream-frontend-gdpa.onrender.com/browse.html"
+            target="_blank"
+            class="project-link"
+          >
+            View Project ↗
+          </a>
+
+        </div>
+
+
+        <!-- Interview Buddy -->
+
+        <div class="project">
+
+          <div class="project-number">
+            02
+          </div>
+
+          <h3>
+            Interview Buddy
+          </h3>
+
+          <p>
+            An AI-powered interview preparation application
+            designed to provide users with an interactive
+            interview practice experience.
+          </p>
+
+          <div class="tags">
+
+            <span class="tag">Python</span>
+            <span class="tag">AI</span>
+            <span class="tag">Streamlit</span>
+
+          </div>
+
+          <a
+            href="https://ai-interview-app-interview-buddy.streamlit.app/"
+            target="_blank"
+            class="project-link"
+          >
+            View Project ↗
+          </a>
+
+        </div>
+
+
+        <!-- Golden Spoon -->
+
+        <div class="project">
+
+          <div class="project-number">
+            03
+          </div>
+
+          <h3>
+            Golden Spoon
+          </h3>
+
+          <p>
+            A responsive hotel and dining website featuring
+            food menus, ordering, reservations and a clean
+            user-friendly interface.
+          </p>
+
+          <div class="tags">
+
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+
+          </div>
+
+          <a
+            href="https://melodious-hotel-1122.netlify.app/"
+            target="_blank"
+            class="project-link"
+          >
+            View Project ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         EDUCATION + CERTIFICATIONS
+    ========================= -->
+
+    <section id="background">
+
+      <div class="section-title">
+
+        <small>04 / BACKGROUND</small>
+
+        <h2>Education & Certifications</h2>
+
+      </div>
+
+
+      <div class="background-grid">
+
+
+        <!-- Education -->
+
+        <div class="info-card">
+
+          <div class="info-label">
+            EDUCATION
+          </div>
+
+
+          <div class="info-item">
+
+            <h3>
+              Master of Computer Applications
+            </h3>
+
+            <p>
+              Madanapalle Institute of Technology and Science
+              <br>
+              2025 – 2027 · Pursuing
+            </p>
+
+          </div>
+
+
+          <div class="info-item">
+
+            <h3>
+              Bachelor of Computer Applications
+            </h3>
+
+            <p>
+              Shri Gnanambica Degree College
+              <br>
+              2022 – 2025
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- Certifications -->
+
+        <div class="info-card">
+
+          <div class="info-label">
+            CERTIFICATIONS
+          </div>
+
+
+          <div class="info-item">
+
+            <h3>
+              Python Full Stack Development
+            </h3>
+
+            <p>
+              Srivensy Technologies Pvt. Ltd.
+            </p>
+
+          </div>
+
+
+          <div class="info-item">
+
+            <h3>
+              Acquiring Data
+            </h3>
+
+            <p>
+              FutureSkills Prime / NASSCOM / MeitY
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTACT
+    ========================= -->
+
+    <section id="contact" class="contact">
+
+      <h2>
+        Let's connect.
+      </h2>
+
+      <p>
+        I'm open to learning, building and new opportunities.
+      </p>
+
+
+      <div class="socials">
+
+        <a
+          href="mailto:kuninagasiva58@gmail.com"
+          class="btn primary"
+        >
+          Email
+        </a>
+
+        <a
+          href="https://github.com/nagasivayadav"
+          target="_blank"
+          class="btn secondary"
+        >
+          GitHub
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/kuni-nagasiva-7205662a/"
+          target="_blank"
+          class="btn secondary"
+        >
+          LinkedIn
+        </a>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <footer>
+    © 2026 K. Nagasiva · Portfolio
+  </footer>
+
+
+</body>
+</html>
